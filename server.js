@@ -60,5 +60,10 @@ app.put("/dogs/:id", async (req, res) => {
   res.redirect(`/dogs/${req.params.id}`);
 });
 
+app.delete("/dogs/:id", async (req, res) => {
+  await Dog.findByIdAndDelete(req.params.id);
+  res.redirect("/dogs");
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Listening on port ${port}`));

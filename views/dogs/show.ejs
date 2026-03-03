@@ -26,5 +26,9 @@
         <% } %>
     
         <a href="/dogs/<%= dog._id %>/edit">Edit</a>
+
+        <form action="/dogs/<%= dog._id %>?_method=DELETE" method="POST">
+            <button type="submit">Delete</button>
+        </form>
 </body>
 </html>
