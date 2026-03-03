@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/dogs">Back</a>
+    <h1>
+        <%= dog.name %>
+    </h1>
+    
+    <p><strong>Breed:</strong>
+        <%= dog.breed %>
+    </p>
+    <p><strong>Age:</strong>
+        <%= dog.age %>
+    </p>
+    <p><strong>Adopted:</strong>
+        <%= dog.isAdopted ? "Yes" : "No" %>
+    </p>
+    
+    <% if (dog.image) { %>
+        <img src="<%= dog.image %>" style="max-width:300px;" />
+        <% } %>
+    
+        <a href="/dogs/<%= dog._id %>/edit">Edit</a>
+</body>
+</html>

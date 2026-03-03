@@ -44,5 +44,10 @@ app.post("/dogs", async (req,res) => {
     res.redirect("/dogs");
 });
 
+app.get("/dogs/:id", async (req, res) => {
+  const dog = await Dog.findById(req.params.id);
+  res.render("dogs/show", { dog });
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Listening on port ${port}`));
