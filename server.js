@@ -27,5 +27,12 @@ app.get("/test", (req,res) => {
     res.send("Server is running");
 });
 
+app.get("/", (req,res) => res.redirect("/dogs"));
+
+app.get("/dogs", async (req, res) => {
+    const dogs = await Dog.find();
+    res.render("dogs/index", { dogs });
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Listening on port ${port}`));
