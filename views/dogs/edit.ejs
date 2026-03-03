@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit <%= dog.name %>
+    </h1>
+    <a href="/dogs/<%= dog._id %>">Cancel</a>
+    
+    <form action="/dogs/<%= dog._id %>?_method=PUT" method="POST">
+        <label>Name</label>
+        <input name="name" value="<%= dog.name %>" required />
+    
+        <label>Breed</label>
+        <input name="breed" value="<%= dog.breed %>" required />
+    
+        <label>Age</label>
+        <input name="age" type="number" min="0" value="<%= dog.age %>" />
+    
+        <label>Image URL</label>
+        <input name="image" value="<%= dog.image %>" />
+    
+        <label>Adopted?</label>
+        <input name="isAdopted" type="checkbox" <%=dog.isAdopted ? "checked" : "" %> />
+    
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>

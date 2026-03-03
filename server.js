@@ -49,5 +49,16 @@ app.get("/dogs/:id", async (req, res) => {
   res.render("dogs/show", { dog });
 });
 
+app.get("/dogs/:id/edit", async (req, res) => {
+  const dog = await Dog.findById(req.params.id);
+  res.render("dogs/edit", { dog });
+});
+
+app.put("/dogs/:id", async (req, res) => {
+  req.body.isAdopted = req.body.isAdopted === "on";
+  await Dog.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  res.redirect(`/dogs/${req.params.id}`);
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Listening on port ${port}`));
