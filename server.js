@@ -34,5 +34,15 @@ app.get("/dogs", async (req, res) => {
     res.render("dogs/index", { dogs });
 });
 
+app.get("/dogs/new", (req,res) => {
+    res.render("dogs/new");
+});
+
+app.post("/dogs", async (req,res) => {
+    req.body.isAdopted = req.body.isAdopted === "on";
+    await Dog.create(req.body);
+    res.redirect("/dogs");
+});
+
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Listening on port ${port}`));
